@@ -25,6 +25,8 @@ body { background: #2a72a2; color: #f2e4c4; overflow: hidden; touch-action: none
   transition: opacity 600ms ease;
 }
 #loader.gone { opacity: 0; pointer-events: none; }
+/* As a popover it is drawn above the full screen canvas; undo the browser's popover look. */
+#loader[popover] { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: none; color: inherit; overflow: hidden; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 #logo {
   position: absolute; left: 50%; top: 5vh; transform: translateX(-50%);
@@ -87,7 +89,7 @@ body { background: #2a72a2; color: #f2e4c4; overflow: hidden; touch-action: none
 
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":80059356,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":80122208,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -204,6 +206,48 @@ const engine = new Engine(GODOT_CONFIG);
     }
   }
   requestAnimationFrame(frame);
+
+  // --- Full screen ----------------------------------------------------------
+  // Browsers only allow it from a click or key, so the first one asks for it.
+  // It has to be the canvas: Godot treats anything else as not full screen.
+  // Settings > Fullscreen leaves 'cartipelago:windowed' behind (settings_menu.gd).
+  const canvas = document.getElementById('canvas');
+  function wantsWindow() {
+    try { return localStorage.getItem('cartipelago:windowed') === '1'; } catch { return false; }
+  }
+  // Godot asks too, while it starts: that must not override the setting either.
+  const FULLSCREEN = canvas.requestFullscreen ? 'requestFullscreen' : 'webkitRequestFullscreen';
+  const askBrowser = canvas[FULLSCREEN];
+  if (askBrowser) {
+    canvas[FULLSCREEN] = () => {
+      const settled = wantsWindow() || document.fullscreenElement || document.webkitFullscreenElement;
+      return settled ? Promise.resolve() : askBrowser.call(canvas);
+    };
+  }
+  function goFullscreen(event) {
+    if (event.type === 'keydown' && (event.repeat || ['Escape', 'Shift', 'Control', 'Alt', 'Meta'].includes(event.key) || event.metaKey || event.ctrlKey || event.altKey)) return;
+    // Without popovers the canvas would hide the loading scene: wait for the game.
+    if (loader.isConnected && !loader.showPopover) return;
+    window.removeEventListener('click', goFullscreen, true);
+    window.removeEventListener('keydown', goFullscreen, true);
+    const asked = askBrowser && canvas[FULLSCREEN]();
+    if (asked) asked.catch((err) => console.warn('No full screen: ' + err.message));
+  }
+  window.addEventListener('click', goFullscreen, true);
+  window.addEventListener('keydown', goFullscreen, true);
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) return;
+    if (loader.isConnected && loader.showPopover) {
+      if (loader.popover && loader.matches(':popover-open')) loader.hidePopover();
+      loader.setAttribute('popover', 'manual');
+      loader.showPopover();
+    }
+    // Escape is the game's menu key; holding it still leaves full screen.
+    // Chrome and Edge only, and never inside a frame.
+    if (navigator.keyboard && navigator.keyboard.lock && window.parent === window) {
+      navigator.keyboard.lock(['Escape']).catch((err) => console.warn('Escape stays with the browser: ' + err.message));
+    }
+  });
 
   // --- Progress -------------------------------------------------------------
   function setProgress(ratio) {
