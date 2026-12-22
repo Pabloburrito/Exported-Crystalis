@@ -93,7 +93,7 @@ const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"e
 const GODOT_THREADS_ENABLED = false;
 // The two big files' addresses on Cloudflare, filled in by tools/publish_cdn.mjs.
 // When that fails the game loads them from next to this page.
-const GAME_CDN = null;
+const GAME_CDN = {"index.pck":"https://cartipelago-game.nodedevstudio.workers.dev/b972c6d8a8681473/index.pck","index.wasm":"https://cartipelago-game.nodedevstudio.workers.dev/7eda98958eb09135/index.wasm"};
 if (GAME_CDN && location.hostname === 'www.nodedev.io') {
   const load = window.fetch.bind(window);
   window.fetch = (file, options) => {
