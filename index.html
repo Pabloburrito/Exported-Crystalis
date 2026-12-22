@@ -91,6 +91,22 @@ body { background: #2a72a2; color: #f2e4c4; overflow: hidden; touch-action: none
 <script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":38897080,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+// The two big files' addresses on Cloudflare, filled in by tools/publish_cdn.mjs.
+// When that fails the game loads them from next to this page.
+const GAME_CDN = null;
+if (GAME_CDN && location.hostname === 'www.nodedev.io') {
+  const load = window.fetch.bind(window);
+  window.fetch = (file, options) => {
+    const url = typeof file === 'string' && GAME_CDN[file];
+    if (!url) return load(file, options);
+    return load(url, options)
+      .then((response) => (response.ok ? response : Promise.reject(new Error('HTTP ' + response.status))))
+      .catch((err) => {
+        console.warn('Loading ' + file + ' from this site instead: ' + err.message);
+        return load(file, options);
+      });
+  };
+}
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
