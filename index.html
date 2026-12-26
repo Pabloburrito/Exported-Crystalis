@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartipelago">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#7fc0e8">
 <title>Cartipelago</title>
 <!--
   Cartipelago web shell (Project > Export > Web > Custom HTML Shell).
@@ -19,35 +20,46 @@
 -->
 <style>
 @font-face { font-family: 'Monogram'; src: url(data:font/ttf;base64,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) format('truetype'); }
-html, body, #canvas { margin: 0; padding: 0; border: 0; }
-body { background: #2a72a2; color: #f2e4c4; overflow: hidden; touch-action: none; }
-#canvas { display: block; width: 100vw; height: 100vh; }
+html, body {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  margin: 0; padding: 0; border: 0; overflow: hidden; overscroll-behavior: none;
+  background: #000;
+}
+body { color: #f2e4c4; touch-action: none; }
+#canvas {
+  position: fixed !important; inset: 0 !important; display: block;
+  width: 100% !important; height: 100% !important; margin: 0; padding: 0; border: 0;
+}
 #canvas:focus { outline: none; }
 #loader {
   position: fixed; inset: 0; z-index: 2;
+  background: #7fc0e8;
   font-family: 'Monogram', ui-monospace, monospace;
   -webkit-font-smoothing: none;
   transition: opacity 600ms ease;
+  --logo-top: 5vh;
+  --logo-w: min(800px, 92vw);
 }
 #loader.gone { opacity: 0; pointer-events: none; }
 /* As a popover it is drawn above the full screen canvas; undo the browser's popover look. */
 #loader[popover] { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: none; color: inherit; overflow: hidden; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 #logo {
-  position: absolute; left: 50%; top: 5vh; transform: translateX(-50%);
-  width: min(800px, 92vw); image-rendering: pixelated;
+  position: absolute; left: 50%; top: var(--logo-top); transform: translateX(-50%);
+  width: var(--logo-w); image-rendering: pixelated;
   filter: drop-shadow(0 5px 0 rgba(30, 60, 90, 0.25));
 }
 #demo {
   position: absolute; left: 50%; transform: translateX(-50%);
-  top: calc(5vh + min(800px, 92vw) * 45 / 200); /* right under the letters */
+  top: calc(var(--logo-top) + var(--logo-w) * 45 / 200); /* right under the letters */
   font-size: 32px; line-height: 1; letter-spacing: 6px; padding-left: 6px; color: #c7ddd0;
   text-shadow: 2px 0 0 #1c2438, -2px 0 0 #1c2438, 0 2px 0 #1c2438, 0 -2px 0 #1c2438,
     2px 2px 0 #1c2438, -2px 2px 0 #1c2438, 2px -2px 0 #1c2438, -2px -2px 0 #1c2438;
 }
 #panel {
   position: absolute; left: 50%; bottom: 6vh; transform: translateX(-50%);
-  width: min(560px, calc(100vw - 32px)); box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  box-sizing: border-box;
   padding: 16px 20px 18px; background: #f2e4c4; color: #3a2a24;
   box-shadow: 0 -3px 0 #3a2a24, 0 3px 0 #3a2a24, -3px 0 0 #3a2a24, 3px 0 0 #3a2a24, 0 9px 0 rgba(15, 20, 40, 0.3);
 }
@@ -70,6 +82,43 @@ body { background: #2a72a2; color: #f2e4c4; overflow: hidden; touch-action: none
 #notice b { display: block; font-weight: normal; font-size: 32px; margin-bottom: 8px; color: #963c36; }
 #loader.failed #status, #loader.failed #track, #loader.failed #tip { display: none; }
 #loader.failed #notice { display: block; }
+/* Short landscape screens (phones): step down by whole pixel-grid multiples
+   (2x logo, 1x wing, 24px/16px Monogram) so the logo, DEMO tag, plane and tip
+   panel stay crisp and never collide. */
+@media (max-height: 580px) {
+  #loader {
+    --logo-top: 8px;
+    --logo-w: min(400px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  }
+  #logo { filter: drop-shadow(0 3px 0 rgba(30, 60, 90, 0.25)); }
+  #demo {
+    font-size: 16px; letter-spacing: 3px; padding-left: 3px;
+    text-shadow: 1px 0 0 #1c2438, -1px 0 0 #1c2438, 0 1px 0 #1c2438, 0 -1px 0 #1c2438;
+  }
+  #panel {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: min(480px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    padding: 10px 14px 10px;
+    box-shadow: 0 -2px 0 #3a2a24, 0 2px 0 #3a2a24, -2px 0 0 #3a2a24, 2px 0 0 #3a2a24, 0 6px 0 rgba(15, 20, 40, 0.3);
+  }
+  #status { font-size: 24px; margin-bottom: 6px; }
+  #track { height: 12px; }
+  #dots { top: 5px; }
+  #done { top: 4px; }
+  #wing {
+    width: 22px; height: 12px; margin-left: -11px;
+    filter: drop-shadow(1px 0 0 #3a2a24) drop-shadow(-1px 0 0 #3a2a24) drop-shadow(0 1px 0 #3a2a24) drop-shadow(0 -1px 0 #3a2a24);
+  }
+  #tip { margin-top: 8px; font-size: 16px; line-height: 18px; min-height: 36px; }
+  #notice { font-size: 16px; line-height: 18px; }
+  #notice b { font-size: 24px; margin-bottom: 4px; }
+}
+@media (max-height: 350px) {
+  #loader {
+    --logo-top: 6px;
+    --logo-w: min(200px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  }
+}
 /* The game is wide: a phone held upright is asked to turn, over everything else. */
 #turn { display: none; }
 @media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
@@ -100,7 +149,7 @@ body { background: #2a72a2; color: #f2e4c4; overflow: hidden; touch-action: none
   <img id="logo" alt="Cartipelago" src="data:image/png;base64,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">
   <div id="demo">DEMO</div>
   <div id="panel">
-    <div id="status"><span id="label">Boarding…</span><span id="pct"></span></div>
+    <div id="status"><span id="label">Boarding...</span><span id="pct"></span></div>
     <div id="track" aria-hidden="true"><div id="dots"></div><div id="done"></div><div id="wing"></div></div>
     <p id="tip"></p>
     <div id="notice"></div>
@@ -109,11 +158,11 @@ body { background: #2a72a2; color: #f2e4c4; overflow: hidden; touch-action: none
 
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15158604,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16612604,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // The two big files' addresses on Cloudflare, filled in by tools/publish_cdn.mjs.
 // When that fails the game loads them from next to this page.
-const GAME_CDN = {"index.pck":"https://cartipelago-game.nodedevstudio.workers.dev/ec969aa28fcfac2c/index.pck","index.wasm":"https://cartipelago-game.nodedevstudio.workers.dev/7eda98958eb09135/index.wasm"};
+const GAME_CDN = {"index.pck":"https://cartipelago-game.nodedevstudio.workers.dev/15882ba2cb26cb65/index.pck","index.wasm":"https://cartipelago-game.nodedevstudio.workers.dev/7eda98958eb09135/index.wasm"};
 if (GAME_CDN && location.hostname === 'www.nodedev.io') {
   const load = window.fetch.bind(window);
   window.fetch = (file, options) => {
@@ -127,9 +176,10 @@ if (GAME_CDN && location.hostname === 'www.nodedev.io') {
       });
   };
 }
+const IS_PHONE = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 // Phones stream their music (code/nodes/core/audio/phone_audio.gd). A longer
 // buffer carries it over a slow frame; short sounds do not go through it.
-if (/Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+if (IS_PHONE) {
   GODOT_CONFIG.args.push('--audio-output-latency', '150');
 }
 const engine = new Engine(GODOT_CONFIG);
@@ -150,7 +200,8 @@ const engine = new Engine(GODOT_CONFIG);
     "route_dots": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAACCAYAAABllJ3tAAAAE0lEQVR42mOYkBT7HxkzoANCCgDvMBJxd0Q12wAAAABJRU5ErkJggg==",
     "wing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAMCAYAAABm+U3GAAAANklEQVR42mNgGLLg14dr/0GYZgZT3QJ0g4m1gKA6XAYTg8l2NVUMJ9cCqoQ9TSKWJslxUGQ4AAtb9z/SiXwmAAAAAElFTkSuQmCC"
   };
-  const TIPS = ["The Survey Lens comes with your first rails. Press G to put it on.", "Press B to open the Build menu.", "Press C to open the Island Tree at any time.", "Trees and rocks with an outline grow back.", "Sleeping in your bed starts a new day and saves the game.", "Shift-click Craft to make the maximum.", "A Miner next to a rock mines it by itself."];
+  // The second list needs a keyboard or mouse.
+  const TIPS = ["Trees and rocks you clear grow back. The Hoe clears a stump for good.", "Machines rest at night. Sleep in your bed to skip to the morning.", "The game saves by itself, and every time you sleep.", "The Island Tree's side branches make you and your machines faster.", "One coal smelts eight stones. Charcoal lasts half as long.", "Place a Miner by some rocks. It fills its own crate.", "A cart only loads what another stop on its line takes.", "Is a cart stuck? Its red label says why.", "Track can run out over the sea, up to three tiles from land.", "One Generator runs five machines, without any cables."].concat(IS_PHONE ? [] : ["Hold Shift to run.", "Hold left-click on a building to move it. What is inside comes along.", "Shift-click Craft to make the maximum.", "With a chest open, shift-click moves a whole stack and right-click moves half.", "Your first rails bring the Survey Lens. Press G to plan your carts' lines.", "Stand beside a cart and press E to ride it.", "You can change the keys in Settings, under Controls."]);
   const loader = document.getElementById('loader');
   const label = document.getElementById('label');
   const pct = document.getElementById('pct');
@@ -163,8 +214,6 @@ const engine = new Engine(GODOT_CONFIG);
 
   let tipIndex = Math.floor(Math.random() * TIPS.length);
   function nextTip() { tip.textContent = 'Tip: ' + TIPS[tipIndex++ % TIPS.length]; }
-  nextTip();
-  const tipTimer = setInterval(nextTip, 7000);
 
   // --- The flight (flight.tscn / flight.gd) ---------------------------------
   const img = {};
@@ -176,22 +225,71 @@ const engine = new Engine(GODOT_CONFIG);
   const W = 640, H = 360;
   const CLOUDS = [['cloud_a', 80, 54], ['cloud_c', 230, 112], ['cloud_b', 420, 40], ['cloud_a', 590, 138], ['cloud_c', 340, 176]];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let running = true, bodyY = 157;
+  let running = true, bodyY = 157, planeScale = 1;
   const t0 = performance.now();
 
+  function pinViewport() {
+    window.scrollTo(0, 0);
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }
   function measureGap() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cw = Math.round(innerWidth * dpr), ch = Math.round(innerHeight * dpr);
     const k = Math.max(cw / W, ch / H), oy = (ch - H * k) / 2;
     // The plane flies between the DEMO tag under the logo and the panel.
     const lr = document.getElementById('demo').getBoundingClientRect(), pr = panel.getBoundingClientRect();
-    bodyY = (lr.height > 0 && pr.height > 0 && pr.top > lr.bottom)
-      ? Math.min((((lr.bottom + pr.top) / 2) * dpr - oy) / k, 230)
-      : 157;
+    if (lr.height > 0 && pr.height > 0 && pr.top > lr.bottom) {
+      bodyY = Math.min((((lr.bottom + pr.top) / 2) * dpr - oy) / k, 230);
+      const gapCanvas = ((pr.top - lr.bottom) * dpr) / k;
+      planeScale = gapCanvas < 72 ? 0.5 : 1;
+    } else {
+      bodyY = 157;
+      planeScale = 1;
+    }
   }
-  window.addEventListener('resize', measureGap);
+  function onResize() { pinViewport(); if (running) measureGap(); }
+  // iOS standalone PWAs can report stale innerWidth/innerHeight for several frames
+  // after a rotation; poll with rAF up to ~1.2s until two frames agree so Godot's
+  // backing buffer always matches the settled screen instead of stretching.
+  let settleRaf = 0;
+  function settleViewport() {
+    cancelAnimationFrame(settleRaf);
+    const start = performance.now(), minWait = start + 300, deadline = start + 1200;
+    let lastW = -1, lastH = -1, stable = 0;
+    function step(now) {
+      pinViewport();
+      if (running) measureGap();
+      const vv = window.visualViewport;
+      const w = Math.round(vv ? vv.width : window.innerWidth);
+      const h = Math.round(vv ? vv.height : window.innerHeight);
+      if (w === lastW && h === lastH) {
+        stable += 1;
+      } else {
+        lastW = w; lastH = h; stable = 0;
+        window.dispatchEvent(new Event('resize'));
+      }
+      if ((stable >= 2 && now >= minWait) || now >= deadline) {
+        window.dispatchEvent(new Event('resize'));
+        settleRaf = 0;
+        return;
+      }
+      settleRaf = requestAnimationFrame(step);
+    }
+    settleRaf = requestAnimationFrame(step);
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', settleViewport);
+  if (screen.orientation && screen.orientation.addEventListener) {
+    screen.orientation.addEventListener('change', settleViewport);
+  }
+  window.addEventListener('pageshow', settleViewport);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', settleViewport);
   logo.addEventListener('load', measureGap);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureGap);
+  nextTip();
+  const tipTimer = setInterval(nextTip, 7000);
+  pinViewport();
   measureGap();
 
   function ready(i) { return i && i.complete && i.naturalWidth > 0; }
@@ -224,7 +322,7 @@ const engine = new Engine(GODOT_CONFIG);
       x = ((((x + 80) % (W + 160)) + (W + 160)) % (W + 160)) - 80;
       ctx.drawImage(c, Math.round(x - c.width / 2), Math.round(y - c.height / 2));
     }
-    const py = bodyY - 4 + Math.sin(t * 1.8) * 5;
+    const py = bodyY - 4 * planeScale + Math.sin(t * 1.8) * 5 * planeScale;
     if (ready(img.plane_shadow)) {
       const s = img.plane_shadow;
       ctx.globalAlpha = 0.85;
@@ -235,15 +333,16 @@ const engine = new Engine(GODOT_CONFIG);
       for (let i = 0; i < 18; i++) {
         const phase = (t / 1.3 + i / 18) % 1, age = phase * 1.3;
         const seed = Math.abs(Math.sin((Math.floor(t / 1.3 + i / 18) * 17 + i) * 12.9898) * 43758.5453) % 1;
-        const size = 10 * (0.5 + seed * 0.5) * (1 + age * 0.6);
+        const size = 10 * planeScale * (0.5 + seed * 0.5) * (1 + age * 0.6);
         ctx.globalAlpha = Math.max(0, 1 - age / 1.3) * 0.9;
-        ctx.drawImage(img.puff, 320 - 56 - age * (40 + seed * 30) - size / 2, py + 1 + (seed - 0.5) * 10 * age - size / 2, size, size);
+        ctx.drawImage(img.puff, 320 - 56 * planeScale - age * (40 + seed * 30) * planeScale - size / 2, py + 1 + (seed - 0.5) * 10 * age * planeScale - size / 2, size, size);
       }
       ctx.globalAlpha = 1;
     }
     if (ready(img.loading_plane)) {
       const p = img.loading_plane, fw = p.width / 2, f = Math.floor(t / 0.05) % 2;
-      ctx.drawImage(p, f * fw, 0, fw, p.height, Math.round(320 - fw / 2), Math.round(py - p.height / 2), fw, p.height);
+      const dw = Math.round(fw * planeScale), dh = Math.round(p.height * planeScale);
+      ctx.drawImage(p, f * fw, 0, fw, p.height, Math.round(320 - dw / 2), Math.round(py - dh / 2), dw, dh);
     }
   }
   requestAnimationFrame(frame);
@@ -253,6 +352,10 @@ const engine = new Engine(GODOT_CONFIG);
   // It has to be the canvas: Godot treats anything else as not full screen.
   // Settings > Fullscreen leaves 'cartipelago:windowed' behind (settings_menu.gd).
   const canvas = document.getElementById('canvas');
+  // Godot focuses the canvas on startup and every touch; without preventScroll,
+  // iOS home-screen apps can scroll the viewport and leave a top gap.
+  const rawFocus = canvas.focus.bind(canvas);
+  canvas.focus = (opts) => rawFocus(Object.assign({ preventScroll: true }, opts));
   function wantsWindow() {
     try { return localStorage.getItem('cartipelago:windowed') === '1'; } catch { return false; }
   }
@@ -298,12 +401,14 @@ const engine = new Engine(GODOT_CONFIG);
     pct.textContent = Math.round(v * 100) + '%';
   }
   function finish() {
-    label.textContent = 'Landing…';
+    label.textContent = 'Landing...';
     setProgress(1);
     clearInterval(tipTimer);
-    window.removeEventListener('resize', measureGap);
+    settleViewport();
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.setAttribute('content', '#000000');
     loader.classList.add('gone');
-    setTimeout(() => { running = false; loader.remove(); }, 650);
+    setTimeout(() => { running = false; loader.remove(); settleViewport(); }, 650);
     countLoaded();
   }
   // One page view in the site's own statistics (Vercel, no cookies), so we know
@@ -335,7 +440,7 @@ const engine = new Engine(GODOT_CONFIG);
     fail('This browser is missing features the game needs:\n' + missing.join('\n'));
     return;
   }
-  label.textContent = 'Flying to the island…';
+  label.textContent = 'Flying to the island...';
   setProgress(0);
   engine.startGame({
     onProgress: function (current, total) {
