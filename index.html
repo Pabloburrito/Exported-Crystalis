@@ -31,6 +31,13 @@ body { color: #f2e4c4; touch-action: none; }
   width: 100% !important; height: 100% !important; margin: 0; padding: 0; border: 0;
 }
 #canvas:focus { outline: none; }
+/* What the phone's keyboard types into. The game draws the text; at the top the
+   browser has no reason to scroll, and below 16px an iPhone would zoom in. */
+body > input {
+  position: fixed !important; top: 0 !important; left: 0 !important;
+  width: 1px !important; height: 1px !important;
+  opacity: 0; font-size: 16px; caret-color: transparent;
+}
 #loader {
   position: fixed; inset: 0; z-index: 2;
   background: #7fc0e8;
@@ -158,11 +165,11 @@ body { color: #f2e4c4; touch-action: none; }
 
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16612604,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":16616432,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // The two big files' addresses on Cloudflare, filled in by tools/publish_cdn.mjs.
 // When that fails the game loads them from next to this page.
-const GAME_CDN = {"index.pck":"https://cartipelago-game.nodedevstudio.workers.dev/15882ba2cb26cb65/index.pck","index.wasm":"https://cartipelago-game.nodedevstudio.workers.dev/7eda98958eb09135/index.wasm"};
+const GAME_CDN = {"index.pck":"https://cartipelago-game.nodedevstudio.workers.dev/2030e67ac5cd4f32/index.pck","index.wasm":"https://cartipelago-game.nodedevstudio.workers.dev/7eda98958eb09135/index.wasm"};
 if (GAME_CDN && location.hostname === 'www.nodedev.io') {
   const load = window.fetch.bind(window);
   window.fetch = (file, options) => {
@@ -181,6 +188,10 @@ const IS_PHONE = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (naviga
 // buffer carries it over a slow frame; short sounds do not go through it.
 if (IS_PHONE) {
   GODOT_CONFIG.args.push('--audio-output-latency', '150');
+} else {
+  // A laptop with a touchscreen would type through the phone's hidden input,
+  // where Escape and pasting don't reach the game.
+  GODOT_CONFIG.experimentalVK = false;
 }
 const engine = new Engine(GODOT_CONFIG);
 
@@ -349,7 +360,7 @@ const engine = new Engine(GODOT_CONFIG);
 
   // --- Full screen ----------------------------------------------------------
   // Browsers only allow it from a click or key, so the first one asks for it.
-  // It has to be the canvas: Godot treats anything else as not full screen.
+  // Godot treats anything but its canvas as not full screen.
   // Settings > Fullscreen leaves 'cartipelago:windowed' behind (settings_menu.gd).
   const canvas = document.getElementById('canvas');
   // Godot focuses the canvas on startup and every touch; without preventScroll,
@@ -362,10 +373,23 @@ const engine = new Engine(GODOT_CONFIG);
   // Godot asks too, while it starts: that must not override the setting either.
   const FULLSCREEN = canvas.requestFullscreen ? 'requestFullscreen' : 'webkitRequestFullscreen';
   const askBrowser = canvas[FULLSCREEN];
+  // Chrome lets nothing outside the full screen element take the focus, and a
+  // phone's keyboard input is outside the canvas. So there the whole page goes
+  // full screen, and Godot is told that its canvas did.
+  const stage = IS_PHONE && canvas.requestFullscreen ? document.documentElement : canvas;
+  if (stage !== canvas) {
+    const real = Object.getOwnPropertyDescriptor(Document.prototype, 'fullscreenElement').get;
+    Object.defineProperty(document, 'fullscreenElement', {
+      get: () => { const shown = real.call(document); return shown === stage ? canvas : shown; },
+    });
+    document.addEventListener('fullscreenchange', (event) => {
+      if (event.target !== canvas) canvas.dispatchEvent(new Event('fullscreenchange', { bubbles: true }));
+    });
+  }
   if (askBrowser) {
     canvas[FULLSCREEN] = () => {
       const settled = wantsWindow() || document.fullscreenElement || document.webkitFullscreenElement;
-      return settled ? Promise.resolve() : askBrowser.call(canvas);
+      return settled ? Promise.resolve() : askBrowser.call(stage);
     };
   }
   function goFullscreen(event) {
@@ -393,6 +417,28 @@ const engine = new Engine(GODOT_CONFIG);
     }
   });
 
+  // --- A phone's keyboard ----------------------------------------------------
+  // Godot 4.7 types through a hidden input and gets two things wrong: selecting
+  // in an "email" input throws, which stops the game for good, and it sets
+  // `inputmode` where browsers read `inputMode`, so no number pad ever shows.
+  function fixKeyboardInput(input) {
+    let email = false;
+    Object.defineProperty(input, 'type', {
+      get: () => input.getAttribute('type') || 'text',
+      set: (type) => {
+        email = type === 'email';
+        input.setAttribute('type', email ? 'text' : type);
+        input.autocomplete = email ? 'email' : 'off';
+      },
+    });
+    Object.defineProperty(input, 'inputmode', {
+      set: (mode) => { input.inputMode = mode || (email ? 'email' : ''); },
+    });
+    input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('autocorrect', 'off');
+    input.spellcheck = false;
+  }
+
   // --- Progress -------------------------------------------------------------
   function setProgress(ratio) {
     const v = Math.max(0, Math.min(1, ratio));
@@ -401,6 +447,7 @@ const engine = new Engine(GODOT_CONFIG);
     pct.textContent = Math.round(v * 100) + '%';
   }
   function finish() {
+    document.querySelectorAll('body > input').forEach(fixKeyboardInput);
     label.textContent = 'Landing...';
     setProgress(1);
     clearInterval(tipTimer);
